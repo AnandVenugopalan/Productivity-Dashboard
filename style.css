@@ -102,28 +102,28 @@ body {
   transition: background 2s ease-in-out;
 }
 
-/* 4 Contextual Zones */
+
 .bg-morning {
-  /* Radiant sunrise: Peach, gold, soft sky */
+  
   background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
 }
 
 .bg-afternoon {
-  /* High sun clear sky: Bright sky blue, soft yellow tint */
+  
   background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
 }
 
 .bg-evening {
-  /* Sunset twilight: Purple orchid, deep sunset amber */
+  
   background: linear-gradient(135deg, #7028e4 0%, #e5b2ca 100%);
 }
 
 .bg-night {
-  /* Dark space: Deep indigo, midnight black */
+  
   background: linear-gradient(135deg, #09090e 0%, #13132b 50%, #220b38 100%);
 }
 
-/* Theme dimming/contrast overlay layer */
+
 #app-wrapper {
   position: relative;
   min-height: 100vh;
@@ -146,9 +146,9 @@ body {
   transition: background var(--transition-speed) ease, backdrop-filter var(--transition-speed) ease;
 }
 
-/* ==================================================== */
-/* 4. LAYOUT STRUCTURE (HEADER & FOOTER)                */
-/* ==================================================== */
+
+
+
 
 .app-header {
   padding: 1.5rem 2rem;
@@ -229,11 +229,11 @@ body {
   background: var(--bg-surface);
 }
 
-/* ==================================================== */
-/* 5. REUSABLE UI COMPONENTS                            */
-/* ==================================================== */
 
-/* Buttons */
+
+
+
+
 .primary-btn,
 .secondary-btn,
 .icon-btn,
@@ -323,7 +323,7 @@ body {
   background: rgba(244, 63, 94, 0.1) !important;
 }
 
-/* Glass Container Cards */
+
 .glass-container {
   background: var(--bg-card);
   backdrop-filter: blur(var(--backdrop-blur));
@@ -335,7 +335,7 @@ body {
   transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease;
 }
 
-/* Inputs & Form controls */
+
 input[type="text"],
 textarea {
   font-family: inherit;
@@ -357,7 +357,7 @@ textarea:focus {
   background: var(--bg-card-hover);
 }
 
-/* Switch styling */
+
 .toggle-switch {
   position: relative;
   display: inline-flex;
@@ -409,7 +409,7 @@ textarea:focus {
   color: var(--text-main);
 }
 
-/* Theme Toggle Custom Icons */
+
 .theme-icon {
   position: absolute;
   transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1), opacity var(--transition-speed) ease;
@@ -443,7 +443,7 @@ textarea:focus {
   top: 50%;
 }
 
-/* Utility classes */
+
 .hidden {
   display: none !important;
 }
@@ -480,9 +480,9 @@ textarea:focus {
   }
 }
 
-/* ==================================================== */
-/* 6. FEATURE 0: DASHBOARD NAVIGATION GRID STYLING      */
-/* ==================================================== */
+
+
+
 
 .dashboard-grid {
   display: grid;
@@ -494,7 +494,7 @@ textarea:focus {
   width: 100%;
 }
 
-/* Extra grid mapping to make key cards prominent */
+
 .clock-card {
   grid-column: span 2;
 }
@@ -607,7 +607,7 @@ textarea:focus {
   transform: translateX(4px);
 }
 
-/* Individual card visual overrides */
+
 .time-large {
   font-size: 2.8rem;
   letter-spacing: -1px;
@@ -758,9 +758,9 @@ textarea:focus {
   text-overflow: ellipsis;
 }
 
-/* ==================================================== */
-/* 7. FULL-SCREEN FEATURE CONTAINER LAYOUTS              */
-/* ==================================================== */
+
+
+
 
 .feature-view {
   flex-grow: 1;
@@ -828,11 +828,11 @@ textarea:focus {
   -webkit-text-fill-color: transparent;
 }
 
-/* ==================================================== */
-/* 8. FEATURE DETAILS SUB-STYLES                       */
-/* ==================================================== */
 
-/* Feature: Date & Time Detail */
+
+
+
+
 .clock-detail-container {
   text-align: center;
   max-width: 500px;
@@ -862,7 +862,7 @@ textarea:focus {
   border-top: 1px solid var(--border-color);
 }
 
-/* Feature: Weather Detail */
+
 .weather-detail-container {
   max-width: 600px;
   margin: 0 auto;
@@ -961,7 +961,7 @@ textarea:focus {
   color: var(--text-main);
 }
 
-/* Feature: Motivation Quotes */
+
 .quote-detail-container {
   max-width: 600px;
   margin: 0 auto;
@@ -1006,7 +1006,7 @@ textarea:focus {
   animation: spin 1.2s ease-in-out;
 }
 
-/* Feature: Todo List Manager */
+
 .todo-full-container {
   max-width: 600px;
   margin: 0 auto;
@@ -1057,7 +1057,7 @@ textarea:focus {
   padding-right: 0.25rem;
 }
 
-/* Scrollbar customization */
+
 .todo-list-wrapper::-webkit-scrollbar,
 .planner-timeline-wrapper::-webkit-scrollbar,
 .goals-list-wrapper::-webkit-scrollbar {
@@ -1223,7 +1223,7 @@ textarea:focus {
   overflow: hidden;
 }
 
-/* Feature: Pomodoro Timer */
+
 .pomodoro-full-container {
   max-width: 500px;
   margin: 0 auto;
@@ -1262,7 +1262,7 @@ textarea:focus {
   stroke-width: 8px;
   stroke-linecap: round;
   stroke-dasharray: 565.48;
-  /* 2 * PI * 90 */
+  
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 0.4s linear, stroke 0.3s ease;
 }
@@ -1341,7 +1341,7 @@ textarea:focus {
   gap: 1rem;
 }
 
-/* Feature: Daily Goals Tracker */
+
 .goals-full-container {
   max-width: 600px;
   margin: 0 auto;
@@ -1372,7 +1372,7 @@ textarea:focus {
   margin: 0.75rem 0;
 }
 
-/* Progress bar webkit values */
+
 .goals-progress-bar::-webkit-progress-bar {
   background-color: var(--border-color);
 }
@@ -1499,7 +1499,7 @@ textarea:focus {
   height: 16px;
 }
 
-/* Feature: Daily Planner */
+
 .planner-full-container {
   max-width: 750px;
   margin: 0 auto;

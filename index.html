@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aura Workspace — Premium Productivity Dashboard</title>
-  <!-- SEO Meta Tags -->
+  
   <meta name="description" content="A beautiful, interactive, and modern single-page Productivity Dashboard combining custom workspace utilities.">
   
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <!-- Main Stylesheet -->
+  
   <link rel="stylesheet" href="style.css">
   
-  <!-- Anti-Flash Theme Script -->
+  
   <script>
     (function () {
       try {
@@ -30,12 +30,12 @@
   </script>
 </head>
 <body>
-  <!-- Dynamic Contextual Background Container -->
+  
   <div id="dynamic-bg-container" class="bg-morning"></div>
   
-  <!-- Global App Wrapper -->
+  
   <div id="app-wrapper">
-    <!-- Header -->
+    
     <header class="app-header">
       <div class="header-logo-group">
         <h1 class="app-title">Aura</h1>
@@ -47,10 +47,10 @@
       </div>
       
       <div class="header-actions">
-        <!-- Quick Status Metrics -->
+        
         <div id="header-mini-clock" class="header-mini-clock">00:00:00</div>
         
-        <!-- Theme Toggle -->
+        
         <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle Theme" title="Toggle Theme">
           <svg class="theme-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -63,15 +63,15 @@
       </div>
     </header>
 
-    <!-- Main Content Area -->
+    
     <main id="main-content">
       
-      <!-- ==================================================== -->
-      <!-- FEATURE 0: DASHBOARD NAVIGATION GRID                 -->
-      <!-- ==================================================== -->
+      
+      
+      
       <section id="dashboard-grid-view" class="dashboard-grid">
         
-        <!-- Card 1: Live Date & Time Display (Widget + Details Trigger) -->
+        
         <article class="dashboard-card clock-card" data-target="view-clock">
           <div class="card-header">
             <div class="card-icon-container">
@@ -89,7 +89,7 @@
           </div>
         </article>
 
-        <!-- Card 2: Weather Widget Preview -->
+        
         <article class="dashboard-card weather-card" data-target="view-weather">
           <div class="card-header">
             <div class="card-icon-container">
@@ -110,7 +110,7 @@
           </div>
         </article>
 
-        <!-- Card 3: Motivation Quote (Standalone/Preview) -->
+        
         <article class="dashboard-card quote-card" data-target="view-quote">
           <div class="card-header">
             <div class="card-icon-container">
@@ -128,7 +128,7 @@
           </div>
         </article>
 
-        <!-- Card 4: Todo List Summary -->
+        
         <article class="dashboard-card todo-card" data-target="view-todo">
           <div class="card-header">
             <div class="card-icon-container">
@@ -149,7 +149,7 @@
           </div>
         </article>
 
-        <!-- Card 5: Pomodoro Timer Status -->
+        
         <article class="dashboard-card pomodoro-card" data-target="view-pomodoro">
           <div class="card-header">
             <div class="card-icon-container">
@@ -167,7 +167,7 @@
           </div>
         </article>
 
-        <!-- Card 6: Daily Goals Progress -->
+        
         <article class="dashboard-card goals-card" data-target="view-goals">
           <div class="card-header">
             <div class="card-icon-container">
@@ -190,7 +190,7 @@
           </div>
         </article>
 
-        <!-- Card 7: Daily Planner Overview -->
+        
         <article class="dashboard-card planner-card" data-target="view-planner">
           <div class="card-header">
             <div class="card-icon-container">
@@ -215,11 +215,11 @@
         </article>
       </section>
 
-      <!-- ==================================================== -->
-      <!-- FULL-SCREEN VIEWS                                    -->
-      <!-- ==================================================== -->
       
-      <!-- Full Clock & Time Settings View -->
+      
+      
+      
+      
       <section id="view-clock" class="feature-view hidden">
         <button class="back-btn" data-target="view-clock">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -241,7 +241,7 @@
         </div>
       </section>
 
-      <!-- Full Weather Details View -->
+      
       <section id="view-weather" class="feature-view hidden">
         <button class="back-btn" data-target="view-weather">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -295,7 +295,7 @@
         </div>
       </section>
 
-      <!-- Full Motivation Quotes View -->
+      
       <section id="view-quote" class="feature-view hidden">
         <button class="back-btn" data-target="view-quote">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -323,7 +323,7 @@
         </div>
       </section>
 
-      <!-- Full Todo List View -->
+      
       <section id="view-todo" class="feature-view hidden">
         <button class="back-btn" data-target="view-todo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -333,13 +333,13 @@
           <div class="glass-container todo-full-container">
             <h2 class="section-title">Task Manager</h2>
             
-            <!-- Add Task Form -->
+            
             <form id="todo-form" class="todo-input-row" onsubmit="event.preventDefault();">
               <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off" aria-label="Todo item task description">
               <button type="submit" id="todo-add-btn" class="primary-btn">Add Task</button>
             </form>
 
-            <!-- Filter Tabs -->
+            
             <div class="todo-filter-row">
               <button class="filter-tab active" data-filter="all">All</button>
               <button class="filter-tab" data-filter="active">Active</button>
@@ -347,10 +347,10 @@
               <button class="filter-tab" data-filter="completed">Completed</button>
             </div>
 
-            <!-- List Container -->
+            
             <div class="todo-list-wrapper">
               <ul id="todo-list" class="todo-list">
-                <!-- Javascript will insert tasks dynamically -->
+                
               </ul>
               <div id="todo-empty-state" class="empty-state hidden">
                 <p>No tasks found. Add one above to get started!</p>
@@ -360,7 +360,7 @@
         </div>
       </section>
 
-      <!-- Full Pomodoro Timer View -->
+      
       <section id="view-pomodoro" class="feature-view hidden">
         <button class="back-btn" data-target="view-pomodoro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -370,7 +370,7 @@
           <div class="glass-container pomodoro-full-container">
             <h2 class="section-title">Focus Room</h2>
             
-            <!-- Large Timer Ring visual -->
+            
             <div class="timer-display-ring">
               <svg class="ring-svg" viewBox="0 0 200 200">
                 <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
@@ -382,7 +382,7 @@
               </div>
             </div>
 
-            <!-- Custom session controls -->
+            
             <div class="pomodoro-settings">
               <div class="settings-group">
                 <label for="work-duration">Work: <span id="work-dur-val">25</span>m</label>
@@ -412,7 +412,7 @@
         </div>
       </section>
 
-      <!-- Full Daily Goals Tracker View -->
+      
       <section id="view-goals" class="feature-view hidden">
         <button class="back-btn" data-target="view-goals">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -431,16 +431,16 @@
               <div class="goals-percentage-text"><span id="goals-full-percent">0</span>% Completed</div>
             </div>
 
-            <!-- Add Goal Form -->
+            
             <form id="goal-form" class="goals-input-row" onsubmit="event.preventDefault();">
               <input type="text" id="goal-input" placeholder="Set a new goal for today..." autocomplete="off" aria-label="Goal description">
               <button type="submit" id="goal-add-btn" class="primary-btn">Set Goal</button>
             </form>
 
-            <!-- Goals List -->
+            
             <div class="goals-list-wrapper">
               <ul id="goals-list" class="goals-list">
-                <!-- Javascript will insert goals dynamically -->
+                
               </ul>
               <div id="goals-empty-state" class="empty-state hidden">
                 <p>No goals set yet. Outline your focus for today!</p>
@@ -450,7 +450,7 @@
         </div>
       </section>
 
-      <!-- Full Daily Planner View -->
+      
       <section id="view-planner" class="feature-view hidden">
         <button class="back-btn" data-target="view-planner">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
@@ -463,10 +463,10 @@
               <button id="planner-clear-all" class="text-btn danger-style">Clear All Slots</button>
             </div>
             
-            <!-- 24 Hours list scroll area -->
+            
             <div class="planner-timeline-wrapper">
               <div id="planner-timeline" class="planner-timeline">
-                <!-- 24 hourly textareas generated dynamically in JS -->
+                
               </div>
             </div>
           </div>
@@ -475,16 +475,16 @@
 
     </main>
     
-    <!-- Footer -->
+    
     <footer class="app-footer">
       <p>&copy; 2026 Aura Workspace. Made for ultimate productivity.</p>
     </footer>
   </div>
 
-  <!-- Sound Alert elements (synthesized audio fallback) -->
+  
   <audio id="audio-alert" preload="auto" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAAA"></audio>
 
-  <!-- JS Scripts -->
+  
   <script src="script.js"></script>
 </body>
 </html>

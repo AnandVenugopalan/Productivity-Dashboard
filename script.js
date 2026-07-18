@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  /* ==================================================== */
-  /* 1. STATE & STORAGE MANAGEMENT                        */
-  /* ==================================================== */
+  
+  
+  
 
   const Storage = {
     get(key, fallback) {
@@ -24,7 +24,7 @@
     }
   };
 
-  // State Store
+
   const state = {
     todos: Storage.get('prod_dashboard_todos', []),
     goals: Storage.get('prod_dashboard_goals', []),
@@ -32,12 +32,12 @@
     theme: Storage.get('prod_dashboard_theme', 'light'),
     clockFormat24: Storage.get('prod_dashboard_clock_format24', false),
     pomodoro: {
-      workDuration: 25 * 60, // in seconds
+      workDuration: 25 * 60,
       breakDuration: 5 * 60,
       timeLeft: 25 * 60,
       totalDuration: 25 * 60,
       isActive: false,
-      mode: 'work', // 'work' or 'break'
+      mode: 'work',
       intervalId: null
     },
     weather: {
@@ -53,19 +53,19 @@
     }
   };
 
-  /* ==================================================== */
-  /* 2. DOM SELECTIONS & GENERAL CONFIG                   */
-  /* ==================================================== */
+  
+  
+  
 
-  // Layout navigation elements
+
   const dashboardGrid = document.getElementById('dashboard-grid-view');
   const cards = document.querySelectorAll('.dashboard-card');
   const backButtons = document.querySelectorAll('.back-btn');
   
-  // Theme elements
+
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
   
-  // Clock elements
+
   const headerMiniClock = document.getElementById('header-mini-clock');
   const dashClockTime = document.getElementById('dash-clock-time');
   const dashClockDate = document.getElementById('dash-clock-date');
@@ -73,7 +73,7 @@
   const fullClockDate = document.getElementById('full-clock-date');
   const clockFormatToggle = document.getElementById('clock-format-toggle');
   
-  // Quote elements
+
   const dashQuoteText = document.getElementById('dash-quote-text');
   const dashQuoteAuthor = document.getElementById('dash-quote-author');
   const fullQuoteText = document.getElementById('full-quote-text');
@@ -81,7 +81,7 @@
   const newQuoteBtn = document.getElementById('new-quote-btn');
   const quoteSpinner = document.getElementById('quote-spinner');
   
-  // Weather elements
+
   const dashWeatherTemp = document.getElementById('dash-weather-temp');
   const dashWeatherLoc = document.getElementById('dash-weather-loc');
   const dashWeatherDesc = document.getElementById('dash-weather-desc');
@@ -98,7 +98,7 @@
   const weatherFullFeels = document.getElementById('weather-full-feels');
   const weatherFullPrecip = document.getElementById('weather-full-precip');
   
-  // Todo elements
+
   const todoForm = document.getElementById('todo-form');
   const todoInput = document.getElementById('todo-input');
   const todoList = document.getElementById('todo-list');
@@ -108,7 +108,7 @@
   const todoFilters = document.querySelectorAll('.filter-tab');
   let activeTodoFilter = 'all';
 
-  // Goal elements
+
   const goalForm = document.getElementById('goal-form');
   const goalInput = document.getElementById('goal-input');
   const goalsList = document.getElementById('goals-list');
@@ -120,13 +120,13 @@
   const dashGoalsPercent = document.getElementById('dash-goals-percent');
   const dashGoalsProgress = document.getElementById('dash-goals-progress');
 
-  // Planner elements
+
   const plannerTimeline = document.getElementById('planner-timeline');
   const plannerClearAll = document.getElementById('planner-clear-all');
   const dashPlannerCurrent = document.getElementById('dash-planner-current');
   const dashPlannerNext = document.getElementById('dash-planner-next');
 
-  // Pomodoro elements
+
   const workDurationSlider = document.getElementById('work-duration');
   const breakDurationSlider = document.getElementById('break-duration');
   const workDurVal = document.getElementById('work-dur-val');
@@ -140,12 +140,12 @@
   const dashPomodoroTimer = document.getElementById('dash-pomodoro-timer');
   const dashPomodoroState = document.getElementById('dash-pomodoro-state');
 
-  // Transition Guard
+
   let isTransitioning = false;
 
-  /* ==================================================== */
-  /* 3. DYNAMIC TEMPORAL BACKGROUNDS & GREETINGS         */
-  /* ==================================================== */
+  
+  
+  
 
   function updateTemporalSystem() {
     const hours = new Date().getHours();
@@ -169,7 +169,7 @@
       greeting = 'Good night, rest and recharge!';
     }
     
-    // Set container classes cleanly
+
     if (bgContainer) {
       bgContainer.className = 'bg-' + tempZone;
     }
@@ -178,9 +178,9 @@
     }
   }
 
-  /* ==================================================== */
-  /* 4. PERSISTENT THEME SWITCHER                         */
-  /* ==================================================== */
+  
+  
+  
 
   function initTheme() {
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -192,9 +192,9 @@
     Storage.set('prod_dashboard_theme', state.theme);
   });
 
-  /* ==================================================== */
-  /* 5. VIEW NAVIGATION CONTROLLER                        */
-  /* ==================================================== */
+  
+  
+  
 
   function transitionToView(targetViewId) {
     if (isTransitioning) return;
@@ -206,7 +206,7 @@
       return;
     }
 
-    // Hide dashboard
+
     dashboardGrid.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
     dashboardGrid.style.opacity = '0';
     dashboardGrid.style.transform = 'scale(0.97)';
@@ -214,19 +214,19 @@
     setTimeout(() => {
       dashboardGrid.classList.add('hidden');
       
-      // Reveal view container
+
       targetView.classList.remove('hidden');
       targetView.style.opacity = '0';
       targetView.style.transform = 'translateY(15px)';
       
-      // Trigger browser paint
+
       targetView.getBoundingClientRect();
       
       targetView.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
       targetView.style.opacity = '1';
       targetView.style.transform = 'translateY(0)';
       
-      // Focus inputs if any
+
       const textInput = targetView.querySelector('input[type="text"]');
       if (textInput) textInput.focus();
 
@@ -246,7 +246,7 @@
       return;
     }
 
-    // Hide active detail view
+
     activeView.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
     activeView.style.opacity = '0';
     activeView.style.transform = 'translateY(15px)';
@@ -254,19 +254,19 @@
     setTimeout(() => {
       activeView.classList.add('hidden');
       
-      // Reveal dashboard
+
       dashboardGrid.classList.remove('hidden');
       dashboardGrid.style.opacity = '0';
       dashboardGrid.style.transform = 'scale(0.97)';
       
-      // Trigger browser paint
+
       dashboardGrid.getBoundingClientRect();
       
       dashboardGrid.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
       dashboardGrid.style.opacity = '1';
       dashboardGrid.style.transform = 'scale(1)';
       
-      // Update widgets on return
+
       updatePlannerPreview();
       updateTodoPreview();
       updateGoalsPreview();
@@ -277,7 +277,7 @@
     }, 200);
   }
 
-  // Bind Grid card clicks
+
   cards.forEach(card => {
     card.addEventListener('click', () => {
       const target = card.getAttribute('data-target');
@@ -285,7 +285,7 @@
     });
   });
 
-  // Bind Back button clicks
+
   backButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -294,9 +294,9 @@
     });
   });
 
-  /* ==================================================== */
-  /* 6. DATE & TIME DISPLAY                               */
-  /* ==================================================== */
+  
+  
+  
 
   function formatTimeDigit(val) {
     return String(val).padStart(2, '0');
@@ -308,7 +308,7 @@
     const minutes = now.getMinutes();
     const seconds = now.getSeconds();
     
-    // Greeting check once in a while
+
     if (seconds === 0) {
       updateTemporalSystem();
       highlightCurrentPlannerHour();
@@ -320,22 +320,22 @@
     if (!is24) {
       ampm = hours >= 12 ? ' PM' : ' AM';
       hours = hours % 12;
-      hours = hours ? hours : 12; // 0 hour should be 12
+      hours = hours ? hours : 12;
     }
     
     const timeStr = `${formatTimeDigit(hours)}:${formatTimeDigit(minutes)}:${formatTimeDigit(seconds)}${ampm}`;
     const previewTimeStr = `${formatTimeDigit(hours)}:${formatTimeDigit(minutes)}${ampm}`;
     
-    // Header clock
+
     if (headerMiniClock) headerMiniClock.textContent = previewTimeStr;
     
-    // Dashboard clock card
+
     if (dashClockTime) dashClockTime.textContent = previewTimeStr;
     
-    // Full view clock
+
     if (fullClockTime) fullClockTime.textContent = timeStr;
     
-    // Date formats
+
     const dateOptions = { weekday: 'long', month: 'long', day: 'numeric' };
     const dateLongOptions = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
     
@@ -354,14 +354,14 @@
       renderClock();
     });
     
-    // Ticks immediately, then sets standard interval
+
     renderClock();
     setInterval(renderClock, 1000);
   }
 
-  /* ==================================================== */
-  /* 7. MOTIVATION QUOTE WIDGET                           */
-  /* ==================================================== */
+  
+  
+  
 
   const fallbackQuotes = [
     { quote: "Act as if what you do makes a difference. It does.", author: "William James" },
@@ -377,12 +377,12 @@
   ];
 
   async function fetchNewQuote() {
-    // Disable buttons and show spinner
+
     newQuoteBtn.disabled = true;
     quoteSpinner.classList.remove('hidden');
     
     try {
-      // Free quotes API from dummyjson
+
       const response = await fetch('https://dummyjson.com/quotes/random');
       if (!response.ok) throw new Error('API fetch failed');
       
@@ -390,12 +390,12 @@
       renderQuote(data.quote, data.author);
     } catch (e) {
       console.warn("Quote fetch failed, rendering fallback quote:", e);
-      // Pick random fallback
+
       const randomIndex = Math.floor(Math.random() * fallbackQuotes.length);
       const fallback = fallbackQuotes[randomIndex];
       renderQuote(fallback.quote, fallback.author);
     } finally {
-      // Re-enable and hide spinner
+
       newQuoteBtn.disabled = false;
       quoteSpinner.classList.add('hidden');
     }
@@ -413,15 +413,15 @@
 
   function initQuotes() {
     newQuoteBtn.addEventListener('click', fetchNewQuote);
-    // Fetch initial quote
+
     fetchNewQuote();
   }
 
-  /* ==================================================== */
-  /* 8. WEATHER WIDGET                                    */
-  /* ==================================================== */
+  
+  
+  
 
-  // WMO weather code dictionary
+
   function getWeatherCodeString(code) {
     const codeMap = {
       0: "Clear Sky",
@@ -509,12 +509,12 @@
   function renderWeather() {
     const tempText = `${state.weather.temp}°C`;
     
-    // Dashboard Widget
+
     if (dashWeatherTemp) dashWeatherTemp.textContent = tempText;
     if (dashWeatherLoc) dashWeatherLoc.textContent = state.weather.cityName;
     if (dashWeatherDesc) dashWeatherDesc.textContent = state.weather.desc;
     
-    // Detailed View Panel
+
     if (weatherFullCity) weatherFullCity.textContent = state.weather.cityName;
     if (weatherFullCoords) weatherFullCoords.textContent = `Coordinates: ${Number(state.weather.lat).toFixed(4)}, ${Number(state.weather.lon).toFixed(4)}`;
     if (weatherFullTemp) weatherFullTemp.textContent = tempText;
@@ -555,7 +555,7 @@
   }
 
   function initWeather() {
-    // 1. Trigger Geolocation
+
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -565,17 +565,17 @@
         },
         (error) => {
           console.warn("Geolocation denied/failed. Falling back to New York coordinates:", error);
-          // Fallback NYC
+
           fetchWeatherData(40.7128, -74.0060, "New York, US");
         },
         { timeout: 7000 }
       );
     } else {
-      // Geolocation not supported fallbackNYC
+
       fetchWeatherData(40.7128, -74.0060, "New York, US");
     }
 
-    // 2. Bind City Search
+
     weatherSearchBtn.addEventListener('click', () => {
       searchCityWeather(weatherCityInput.value);
     });
@@ -587,9 +587,9 @@
     });
   }
 
-  /* ==================================================== */
-  /* 9. TODO LIST MODULE                                  */
-  /* ==================================================== */
+  
+  
+  
 
   function saveTodos() {
     Storage.set('prod_dashboard_todos', state.todos);
@@ -625,7 +625,7 @@
       todoEmptyState.classList.add('hidden');
     }
 
-    // Sort: completed to bottom, important to top
+
     const sortedTodos = [...filteredTodos].sort((a, b) => {
       if (a.completed !== b.completed) {
         return a.completed ? 1 : -1;
@@ -689,12 +689,12 @@
   }
 
   function initTodos() {
-    // 1. Input Add Listener
+
     todoForm.addEventListener('submit', () => {
       addTodo(todoInput.value);
     });
 
-    // 2. Filter tabs click binding
+
     todoFilters.forEach(tab => {
       tab.addEventListener('click', () => {
         todoFilters.forEach(t => t.classList.remove('active'));
@@ -704,7 +704,7 @@
       });
     });
 
-    // 3. Event Delegation on list wrapper
+
     todoList.addEventListener('click', (e) => {
       const todoItem = e.target.closest('.todo-item');
       if (!todoItem) return;
@@ -712,7 +712,7 @@
       const todoObj = state.todos.find(t => t.id === todoId);
       if (!todoObj) return;
 
-      // Handle complete check toggle
+
       if (e.target.classList.contains('todo-checkbox') || e.target.closest('.todo-item-left')) {
         todoObj.completed = !todoObj.completed;
         saveTodos();
@@ -720,7 +720,7 @@
         return;
       }
 
-      // Handle Important toggle
+
       if (e.target.closest('.important-btn')) {
         todoObj.important = !todoObj.important;
         saveTodos();
@@ -728,7 +728,7 @@
         return;
       }
 
-      // Handle deletion with fade-out animation
+
       if (e.target.closest('.delete-btn')) {
         todoItem.classList.add('fade-out');
         todoItem.addEventListener('transitionend', () => {
@@ -739,13 +739,13 @@
       }
     });
 
-    // Render list
+
     renderTodos();
   }
 
-  /* ==================================================== */
-  /* 10. DAILY GOALS TRACKER MODULE                       */
-  /* ==================================================== */
+  
+  
+  
 
   function saveGoals() {
     Storage.set('prod_dashboard_goals', state.goals);
@@ -756,12 +756,12 @@
     const completedGoals = state.goals.filter(g => g.completed).length;
     const percentage = totalGoals ? Math.round((completedGoals / totalGoals) * 100) : 0;
     
-    // Dashboard preview panel
+
     dashGoalsRatio.textContent = `${completedGoals} of ${totalGoals}`;
     dashGoalsPercent.textContent = `${percentage}%`;
     dashGoalsProgress.style.width = `${percentage}%`;
     
-    // Detailed full view panel
+
     goalsFullRatio.textContent = `${completedGoals} of ${totalGoals} Completed`;
     goalsFullPercent.textContent = percentage;
     goalsProgressElement.value = percentage;
@@ -814,12 +814,12 @@
   }
 
   function initGoals() {
-    // 1. Submit event listener
+
     goalForm.addEventListener('submit', () => {
       addGoal(goalInput.value);
     });
 
-    // 2. Event delegation on list
+
     goalsList.addEventListener('click', (e) => {
       const goalItem = e.target.closest('.goal-item');
       if (!goalItem) return;
@@ -849,14 +849,14 @@
     renderGoals();
   }
 
-  /* ==================================================== */
-  /* 11. DAILY PLANNER MODULE                             */
-  /* ==================================================== */
+  
+  
+  
 
   function renderPlannerTimeline() {
     plannerTimeline.innerHTML = '';
     
-    // Generate 24 slots (00:00 to 23:00)
+
     for (let i = 0; i < 24; i++) {
       const hourStr = `${String(i).padStart(2, '0')}:00`;
       const value = state.planner[hourStr] || '';
@@ -873,7 +873,7 @@
       plannerTimeline.appendChild(row);
     }
     
-    // Textarea blur save listener (saves immediately on blur)
+
     plannerTimeline.addEventListener('blur', (e) => {
       if (e.target.classList.contains('planner-textarea')) {
         const hourStr = e.target.getAttribute('data-hour');
@@ -881,11 +881,11 @@
         const hourId = hourStr.split(':')[0];
         const indicator = document.getElementById(`save-ind-${hourId}`);
         
-        // Save
+
         state.planner[hourStr] = value;
         Storage.set('prod_dashboard_planner', state.planner);
         
-        // Flash save success circle indicator
+
         if (indicator) {
           indicator.classList.add('active');
           setTimeout(() => {
@@ -893,12 +893,12 @@
           }, 1200);
         }
         
-        // Update widget preview
+
         updatePlannerPreview();
       }
     }, true);
     
-    // Auto-resize textarea heights initially and on typing input
+
     plannerTimeline.addEventListener('input', (e) => {
       if (e.target.classList.contains('planner-textarea')) {
         e.target.style.height = 'auto';
@@ -920,7 +920,7 @@
     const activeRow = document.getElementById(`planner-row-${String(currentHour).padStart(2, '0')}`);
     if (activeRow) {
       activeRow.classList.add('current-hour');
-      // Scroll current hour slightly into view if we're in the planner screen
+
       if (!document.getElementById('view-planner').classList.contains('hidden')) {
         activeRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -953,59 +953,59 @@
     renderPlannerTimeline();
   }
 
-  /* ==================================================== */
-  /* 12. POMODORO FOCUS TIMER MODULE                      */
-  /* ==================================================== */
+  
+  
+  
 
-  // Web Audio synth chime alarm chime sound
+
   function playPomodoroAlarm() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       
-      // Node links
+
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.connect(gain);
       gain.connect(ctx.destination);
       
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
       gain.gain.setValueAtTime(0.5, ctx.currentTime);
       osc.start();
       
-      // Tone 1 decay
+
       gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.35);
       osc.stop(ctx.currentTime + 0.35);
       
-      // Tone 2 (E5)
+
       setTimeout(() => {
         const osc2 = ctx.createOscillator();
         const gain2 = ctx.createGain();
         osc2.connect(gain2);
         gain2.connect(ctx.destination);
         osc2.type = 'sine';
-        osc2.frequency.setValueAtTime(659.25, ctx.currentTime); // E5
+        osc2.frequency.setValueAtTime(659.25, ctx.currentTime);
         gain2.gain.setValueAtTime(0.5, ctx.currentTime);
         osc2.start();
         gain2.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.5);
         osc2.stop(ctx.currentTime + 0.5);
       }, 350);
       
-      // Tone 3 (G5)
+
       setTimeout(() => {
         const osc3 = ctx.createOscillator();
         const gain3 = ctx.createGain();
         osc3.connect(gain3);
         gain3.connect(ctx.destination);
         osc3.type = 'sine';
-        osc3.frequency.setValueAtTime(783.99, ctx.currentTime); // G5
+        osc3.frequency.setValueAtTime(783.99, ctx.currentTime);
         gain3.gain.setValueAtTime(0.5, ctx.currentTime);
         osc3.start();
         gain3.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.6);
         osc3.stop(ctx.currentTime + 0.6);
       }, 700);
 
-      // Trigger standard alert just in case tab is out of focus
+
       setTimeout(() => {
         alert(state.pomodoro.mode === 'work' ? "Work interval finished! Time to take a break." : "Break finished! Back to work.");
       }, 900);
@@ -1021,7 +1021,7 @@
     const seconds = state.pomodoro.timeLeft % 60;
     const timeStr = `${formatTimeDigit(minutes)}:${formatTimeDigit(seconds)}`;
     
-    // Update texts
+
     pomodoroTimerText.textContent = timeStr;
     dashPomodoroTimer.textContent = timeStr;
     
@@ -1029,7 +1029,7 @@
     pomodoroStatusText.textContent = modeLabel;
     dashPomodoroState.textContent = modeLabel;
     
-    // Update SVG Circular Ring
+
     const progressFraction = state.pomodoro.timeLeft / state.pomodoro.totalDuration;
     const offset = 565.48 - (565.48 * progressFraction);
     timerProgressBar.style.strokeDashoffset = offset;
@@ -1040,14 +1040,14 @@
       state.pomodoro.timeLeft--;
       renderPomodoro();
     } else {
-      // Finished session
+
       stopPomodoroTimer();
       playPomodoroAlarm();
       
-      // Toggle Mode
+
       state.pomodoro.mode = state.pomodoro.mode === 'work' ? 'break' : 'work';
       
-      // Load duration for new mode
+
       if (state.pomodoro.mode === 'work') {
         state.pomodoro.totalDuration = parseInt(workDurationSlider.value) * 60;
       } else {
@@ -1055,7 +1055,7 @@
       }
       state.pomodoro.timeLeft = state.pomodoro.totalDuration;
       
-      // Show start controls and hide pause
+
       pomodoroStartBtn.classList.remove('hidden');
       pomodoroPauseBtn.classList.add('hidden');
       
@@ -1064,7 +1064,7 @@
   }
 
   function startPomodoroTimer() {
-    // Programmatic Mutex Lock: Clear running interval instance before starting a new one
+
     if (state.pomodoro.intervalId) {
       clearInterval(state.pomodoro.intervalId);
     }
@@ -1073,7 +1073,7 @@
     pomodoroStartBtn.classList.add('hidden');
     pomodoroPauseBtn.classList.remove('hidden');
     
-    // Execute interval tick
+
     state.pomodoro.intervalId = setInterval(tickPomodoro, 1000);
   }
 
@@ -1091,7 +1091,7 @@
   function resetPomodoroTimer() {
     stopPomodoroTimer();
     
-    // Reset durations to sliders
+
     if (state.pomodoro.mode === 'work') {
       state.pomodoro.totalDuration = parseInt(workDurationSlider.value) * 60;
     } else {
@@ -1103,16 +1103,16 @@
   }
 
   function initPomodoro() {
-    // Start Bind
+
     pomodoroStartBtn.addEventListener('click', startPomodoroTimer);
     
-    // Pause Bind
+
     pomodoroPauseBtn.addEventListener('click', stopPomodoroTimer);
     
-    // Reset Bind
+
     pomodoroResetBtn.addEventListener('click', resetPomodoroTimer);
     
-    // Slider work change listeners
+
     workDurationSlider.addEventListener('input', (e) => {
       const val = e.target.value;
       workDurVal.textContent = val;
@@ -1133,13 +1133,13 @@
       }
     });
 
-    // Reset layout
+
     resetPomodoroTimer();
   }
 
-  /* ==================================================== */
-  /* 13. MASTER BOOTSTRAP INITIALIZATION                  */
-  /* ==================================================== */
+  
+  
+  
 
   function bootstrap() {
     initTheme();
@@ -1153,7 +1153,7 @@
     initPomodoro();
   }
 
-  // Bind to page ready events safely
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrap);
   } else {
